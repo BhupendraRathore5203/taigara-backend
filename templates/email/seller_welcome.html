@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            margin: 0; 
+            padding: 0; 
+            background-color: #f4f4f4;
+        }
+        .container { 
+            max-width: 600px; 
+            margin: 0 auto; 
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; 
+            padding: 30px 20px; 
+            text-align: center; 
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .content { 
+            padding: 30px; 
+        }
+        .welcome-text {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .account-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        .account-info h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .next-steps {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #4CAF50;
+        }
+        .status-pending {
+            display: inline-block;
+            background: #fff3cd;
+            color: #856404;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .footer { 
+            text-align: center; 
+            padding: 20px; 
+            font-size: 12px; 
+            color: #666;
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+        }
+        .button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .info-item {
+            margin: 8px 0;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Welcome to Our Seller Platform!</h1>
+        </div>
+        
+        <div class="content">
+            <div class="welcome-text">
+                <p>Dear <strong>{{ user.first_name }} {{ user.last_name }}</strong>,</p>
+                <p>Welcome to our seller platform! Your seller account has been created successfully and is ready for setup.</p>
+            </div>
+            
+            <div class="account-info">
+                <h3>📋 Account Details</h3>
+                <div class="info-item">
+                    <span class="info-label">Email:</span> {{ user.email }}
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Status:</span> 
+                    <span class="status-pending">{{ seller_profile.status }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Registration Date:</span> {{ user.date_joined|date:"F j, Y" }}
+                </div>
+            </div>
+            
+            <div class="next-steps">
+                <h3>🚀 What's Next?</h3>
+                <p>Your account is currently under review. Here's what you can do while we process your application:</p>
+                <ul>
+                    <li>Complete your seller profile information</li>
+                    <li>Explore the seller dashboard features</li>
+                    <li>Prepare your product catalog</li>
+                    <li>Set up your store preferences</li>
+                </ul>
+                <p>You'll receive another email once your account is approved and ready for product listings.</p>
+            </div>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="#" class="button">Go to Seller Dashboard</a>
+            </div>
+            
+            <p>If you have any questions or need assistance, please don't hesitate to contact our support team.</p>
+        </div>
+        
+        <div class="footer">
+            <p>Best regards,<br><strong>Seller Support Team</strong></p>
+            <p>© 2024 Your Company Name. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
